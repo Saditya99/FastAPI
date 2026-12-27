@@ -104,3 +104,46 @@ async def update_expenses(expense_id: int, data: dict):
     expense["date"] = date
 
     return expense
+
+@app.get("/expenses")
+async def list_expense(category:str=None,min_amount:float=0 , max_amount:float=float("inf"),
+                      start_date:str=None , end_date:str=None ,search:str=None,sort:str=None
+                      ,limit:int =20):
+
+    if limit < 1:
+        raise HTTPException(status_code=400, detail="limit must be positive")
+
+    if min_amount > max_amount:
+            raise HTTPException(status_code=400, detail="min_amount cannot exceed max_amount")
+
+    if sort is not None and sort.strip().lower() not in ["amount","date"]:
+            raise HTTPException(status_code=400, detail="sort must be date or amount")
+
+    for d in (start_date, end_date):
+       if d is not None and (len(d) != 10 or d[4] != "-" or d[7] != "-"):
+          raise HTTPException(status_code=400, detail="date must be YYYY-MM-DD")
+
+
+
+    result=[exp for exp in state["expenses"] if min_amount<=exp["amount"] and exp["amount"]<=max_amount]
+
+    if category is not None:
+        result=[exp for exp in result if exp["category"] == category.strip().lower()]
+
+    if start_date is not None:
+        result=[exp for exp in result if start_date<= exp["date"] ]
+
+    if end_date is not None:
+        result=[exp for exp in result if exp["date"]<= end_date ]
+
+    if search is not None:
+       search = search.strip().lower()
+       result = [exp for exp in result if search in exp["title"].lower()]
+
+    if sort is not None:
+        sort=sort.strip().lower()
+        result = sorted(result, key=lambda x: x[sort] , reverse=True)
+
+    result=result[:limit]
+
+    return {"count": len(result), "total": round(sum(exp["amount"] for exp in result),2), "expenses": result}
