@@ -14,9 +14,9 @@ My hands-on practice repo for learning to **write** backend code with FastAPI, n
 
 | Level | Focus | Status |
 |---|---|---|
-| 1 | Routes, path/query/body params, in-memory state, error handling (no DB, no models) | In progress |
-| 2 | Pydantic models, validation, response models | Not started |
-| 3 | In-memory CRUD with models | Not started |
+| 1 | Routes, path/query/body params, in-memory state, error handling (no DB, no models) | Done |
+| 2 | Pydantic models, validation, response models | Done |
+| 3 | In-memory CRUD with models | In progress |
 | 4 | SQLite and an ORM | Not started |
 | 5 | Relationships, pagination, filtering | Not started |
 | 6 | Auth, dependencies, middleware, background tasks | Not started |
@@ -26,7 +26,7 @@ My hands-on practice repo for learning to **write** backend code with FastAPI, n
 
 | Project | Level | Description | Status |
 |---|---|---|---|
-| [expense-tracker](level-1/expense-tracker) | 1 | Expense tracker API with filters, reports, and budgets | Milestone 1 of 3 done |
+| [library-api](level-2/library-api) | 2–3 | Library API: books, members, loans, returns, and reports | Milestone 3 done |
 
 ## Repo structure
 
